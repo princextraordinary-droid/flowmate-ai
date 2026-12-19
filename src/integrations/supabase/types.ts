@@ -39,6 +39,90 @@ export type Database = {
         }
         Relationships: []
       }
+      cards: {
+        Row: {
+          back: string
+          card_type: string
+          created_at: string
+          deck_id: string
+          due: string
+          ease: number
+          extra: string
+          front: string
+          hint: string
+          id: string
+          interval_days: number
+          lapses: number
+          last_reviewed_at: string | null
+          note_id: string
+          ord: number
+          reps: number
+          state: string
+          step: number
+          suspended: boolean
+          tags: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          back?: string
+          card_type?: string
+          created_at?: string
+          deck_id: string
+          due?: string
+          ease?: number
+          extra?: string
+          front?: string
+          hint?: string
+          id?: string
+          interval_days?: number
+          lapses?: number
+          last_reviewed_at?: string | null
+          note_id: string
+          ord?: number
+          reps?: number
+          state?: string
+          step?: number
+          suspended?: boolean
+          tags?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          back?: string
+          card_type?: string
+          created_at?: string
+          deck_id?: string
+          due?: string
+          ease?: number
+          extra?: string
+          front?: string
+          hint?: string
+          id?: string
+          interval_days?: number
+          lapses?: number
+          last_reviewed_at?: string | null
+          note_id?: string
+          ord?: number
+          reps?: number
+          state?: string
+          step?: number
+          suspended?: boolean
+          tags?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cards_deck_id_fkey"
+            columns: ["deck_id"]
+            isOneToOne: false
+            referencedRelation: "decks"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       daily_syncs: {
         Row: {
           created_at: string
@@ -66,6 +150,63 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      decks: {
+        Row: {
+          created_at: string
+          easy_interval: number
+          graduating_interval: number
+          id: string
+          learning_steps: string
+          name: string
+          new_per_day: number
+          parent_id: string | null
+          relearning_steps: string
+          reviews_per_day: number
+          starting_ease: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          easy_interval?: number
+          graduating_interval?: number
+          id?: string
+          learning_steps?: string
+          name: string
+          new_per_day?: number
+          parent_id?: string | null
+          relearning_steps?: string
+          reviews_per_day?: number
+          starting_ease?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          easy_interval?: number
+          graduating_interval?: number
+          id?: string
+          learning_steps?: string
+          name?: string
+          new_per_day?: number
+          parent_id?: string | null
+          relearning_steps?: string
+          reviews_per_day?: number
+          starting_ease?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "decks_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "decks"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       folders: {
         Row: {
@@ -226,6 +367,54 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      review_logs: {
+        Row: {
+          card_id: string
+          deck_id: string
+          id: string
+          interval_after: number
+          interval_before: number
+          rating: number
+          reviewed_at: string
+          state_before: string
+          time_ms: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          card_id: string
+          deck_id: string
+          id?: string
+          interval_after?: number
+          interval_before?: number
+          rating: number
+          reviewed_at?: string
+          state_before: string
+          time_ms?: number
+          user_id: string
+        }
+        Update: {
+          card_id?: string
+          deck_id?: string
+          id?: string
+          interval_after?: number
+          interval_before?: number
+          rating?: number
+          reviewed_at?: string
+          state_before?: string
+          time_ms?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_logs_card_id_fkey"
+            columns: ["card_id"]
+            isOneToOne: false
+            referencedRelation: "cards"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sync_queue: {
         Row: {
