@@ -1,8 +1,8 @@
 import React from 'react';
 import { useState } from 'react';
-import { Layout, Brain, Clock, Zap, FileText, Menu, X } from 'lucide-react';
+import { Layout, Brain, Clock, Zap, FileText, Menu, X, GraduationCap } from 'lucide-react';
 
-type View = 'dashboard' | 'ai' | 'focus' | 'checkin' | 'notes';
+type View = 'dashboard' | 'ai' | 'focus' | 'checkin' | 'notes' | 'study';
 
 interface BottomNavProps {
   currentView: View;
@@ -13,6 +13,7 @@ const navItems: { id: View; icon: React.ElementType; label: string }[] = [
   { id: 'dashboard', icon: Layout, label: 'Dashboard' },
   { id: 'ai', icon: Brain, label: 'AI' },
   { id: 'notes', icon: FileText, label: 'Notes' },
+  { id: 'study', icon: GraduationCap, label: 'Study' },
   { id: 'focus', icon: Clock, label: 'Focus' },
   { id: 'checkin', icon: Zap, label: 'Check-in' },
 ];

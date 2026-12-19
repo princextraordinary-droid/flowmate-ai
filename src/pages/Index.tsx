@@ -6,10 +6,11 @@ import AIWorkspace from '@/components/ai/AIWorkspace';
 import FocusMode from '@/components/focus/FocusMode';
 import CheckIn from '@/components/checkin/CheckIn';
 import NotesView from '@/components/notes/NotesView';
+import StudyView from '@/components/study/StudyView';
 import { initSyncManager } from '@/lib/syncManager';
 import { LocalNotifications } from '@capacitor/local-notifications';
 
-type View = 'dashboard' | 'ai' | 'focus' | 'checkin' | 'notes';
+type View = 'dashboard' | 'ai' | 'focus' | 'checkin' | 'notes' | 'study';
 
 const Index: React.FC = () => {
   const [view, setView] = useState<View>('dashboard');
@@ -55,6 +56,7 @@ const Index: React.FC = () => {
           )}
           {view === 'checkin' && <CheckIn />}
           {view === 'notes' && <NotesView />}
+          {view === 'study' && <StudyView />}
         </main>
 
         <BottomNav

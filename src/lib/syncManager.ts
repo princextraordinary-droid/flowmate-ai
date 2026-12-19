@@ -3,7 +3,10 @@ import * as offlineDb from './offlineDb';
 
 let syncInProgress = false;
 
-type TableName = 'tasks' | 'daily_syncs' | 'notes' | 'folders' | 'knowledge_items';
+type TableName = 'tasks' | 'daily_syncs' | 'notes' | 'folders' | 'knowledge_items' | 'decks' | 'cards' | 'review_logs';
+
+// Study tables are not in the generated Supabase types yet, so use an untyped client here.
+const db = supabase as any;
 
 export const processSyncQueue = async (): Promise<void> => {
   if (syncInProgress || !navigator.onLine) return;
@@ -42,7 +45,7 @@ export const processSyncQueue = async (): Promise<void> => {
 };
 
 const handleCreate = async (tableName: TableName, data: any): Promise<void> => {
-  const { error } = await supabase.from(tableName).insert(data);
+  const { error } = await db.from(tableName).insert(data);
   if (error) {
     // Check if it's a duplicate - might already be synced
     if (error.code === '23505') {
@@ -55,7 +58,7 @@ const handleCreate = async (tableName: TableName, data: any): Promise<void> => {
 
 const handleUpdate = async (tableName: TableName, recordId: string, data: any): Promise<void> => {
   const { user_id, id, created_at, ...updateData } = data;
-  const { error } = await supabase
+  const { error } = await db
     .from(tableName)
     .update(updateData)
     .eq('id', recordId);
@@ -64,7 +67,7 @@ const handleUpdate = async (tableName: TableName, recordId: string, data: any): 
 };
 
 const handleDelete = async (tableName: TableName, recordId: string): Promise<void> => {
-  const { error } = await supabase.from(tableName).delete().eq('id', recordId);
+  const { error } = await db.from(tableName).delete().eq('id', recordId);
   if (error && error.code !== 'PGRST116') {
     // PGRST116 = row not found, which is fine for delete
     throw error;

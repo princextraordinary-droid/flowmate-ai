@@ -1,6 +1,6 @@
 // IndexedDB for offline-first data persistence
 const DB_NAME = 'flowmate-offline';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 interface OfflineStore {
   tasks: IDBObjectStore;
@@ -8,6 +8,9 @@ interface OfflineStore {
   notes: IDBObjectStore;
   folders: IDBObjectStore;
   knowledgeItems: IDBObjectStore;
+  decks: IDBObjectStore;
+  cards: IDBObjectStore;
+  reviewLogs: IDBObjectStore;
   syncQueue: IDBObjectStore;
 }
 
@@ -63,6 +66,22 @@ export const openDB = (): Promise<IDBDatabase> => {
         const itemsStore = db.createObjectStore('knowledgeItems', { keyPath: 'id' });
         itemsStore.createIndex('user_id', 'user_id', { unique: false });
         itemsStore.createIndex('note_id', 'note_id', { unique: false });
+      }
+
+      // Study stores (flashcards)
+      if (!db.objectStoreNames.contains('decks')) {
+        const decksStore = db.createObjectStore('decks', { keyPath: 'id' });
+        decksStore.createIndex('user_id', 'user_id', { unique: false });
+      }
+      if (!db.objectStoreNames.contains('cards')) {
+        const cardsStore = db.createObjectStore('cards', { keyPath: 'id' });
+        cardsStore.createIndex('user_id', 'user_id', { unique: false });
+        cardsStore.createIndex('deck_id', 'deck_id', { unique: false });
+      }
+      if (!db.objectStoreNames.contains('reviewLogs')) {
+        const logsStore = db.createObjectStore('reviewLogs', { keyPath: 'id' });
+        logsStore.createIndex('user_id', 'user_id', { unique: false });
+        logsStore.createIndex('card_id', 'card_id', { unique: false });
       }
 
       // Sync queue for pending operations
