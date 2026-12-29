@@ -14,6 +14,7 @@ import ReviewScreen from './ReviewScreen';
 import BrowseCards from './BrowseCards';
 import AddCardDialog from './AddCardDialog';
 import { CustomStudyDialog, DeckOptionsDialog, ExportDialog, NameDialog } from './DeckDialogs';
+import QuizHub from '@/components/quiz/QuizHub';
 
 type Screen =
   | { kind: 'decks' }
@@ -77,6 +78,7 @@ const StudyView: React.FC = () => {
   const { toast } = useToast();
   const d = useDecks();
   const [screen, setScreen] = useState<Screen>({ kind: 'decks' });
+  const [quiz, setQuiz] = useState<{ deckId: string | null } | null>(null);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [menuDeckId, setMenuDeckId] = useState<string | null>(null);
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
@@ -157,6 +159,10 @@ const StudyView: React.FC = () => {
     </>
   );
 
+  if (quiz !== null) {
+    return <QuizHub initialDeckId={quiz.deckId} onClose={() => setQuiz(null)} />;
+  }
+
   // ----- screens -----
   if (screen.kind === 'review') {
     const deck = deckById(screen.deckId);
@@ -197,7 +203,7 @@ const StudyView: React.FC = () => {
         { icon: Pencil, label: 'Rename deck', run: act(() => setDialog({ kind: 'rename', deckId: menuDeck.id })) },
         { icon: FolderPlus, label: 'Create subdeck', run: act(() => setDialog({ kind: 'subdeck', deckId: menuDeck.id })) },
         { icon: Zap, label: 'Custom study', run: act(() => setDialog({ kind: 'custom', deckId: menuDeck.id })) },
-        { icon: Swords, label: 'Quiz (host or join)', run: act(() => toast({ title: 'Quiz rooms are coming next', description: 'Host/join with a room code will live here.' })) },
+        { icon: Swords, label: 'Quiz (host or join)', run: act(() => setQuiz({ deckId: menuDeck.id })) },
         { icon: Download, label: 'Export deck', run: act(() => setDialog({ kind: 'export', deckId: menuDeck.id })) },
         { icon: Settings2, label: 'Options', run: act(() => setDialog({ kind: 'options', deckId: menuDeck.id })) },
         { icon: Trash2, label: 'Delete deck', run: act(() => setDialog({ kind: 'delete', deckId: menuDeck.id })), danger: true },
@@ -213,6 +219,7 @@ const StudyView: React.FC = () => {
         </div>
         <div className="flex gap-2">
           <Button variant="secondary" size="sm" onClick={() => setScreen({ kind: 'browse', deckId: null })}><Search /> Browse</Button>
+          <Button variant="secondary" size="sm" onClick={() => setQuiz({ deckId: null })}><Swords /> Quiz</Button>
           <Button size="sm" onClick={() => setDialog({ kind: 'new-deck' })}><Plus /> Deck</Button>
         </div>
       </div>

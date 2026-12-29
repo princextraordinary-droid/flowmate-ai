@@ -368,6 +368,192 @@ export type Database = {
         }
         Relationships: []
       }
+      quiz_answers: {
+        Row: {
+          choice: number
+          correct: boolean
+          created_at: string
+          id: string
+          ms: number
+          player_id: string
+          points: number
+          question_index: number
+          room_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          choice: number
+          correct: boolean
+          created_at?: string
+          id?: string
+          ms?: number
+          player_id: string
+          points?: number
+          question_index: number
+          room_id: string
+        }
+        Update: {
+          choice?: number
+          correct?: boolean
+          created_at?: string
+          id?: string
+          ms?: number
+          player_id?: string
+          points?: number
+          question_index?: number
+          room_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_answers_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quiz_answers_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_players: {
+        Row: {
+          answered: number
+          id: string
+          joined_at: string
+          nickname: string
+          room_id: string
+          score: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answered?: number
+          id?: string
+          joined_at?: string
+          nickname: string
+          room_id: string
+          score?: number
+          user_id: string
+        }
+        Update: {
+          answered?: number
+          id?: string
+          joined_at?: string
+          nickname?: string
+          room_id?: string
+          score?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_players_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: false
+            referencedRelation: "quiz_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_room_secrets: {
+        Row: {
+          answer_key: NonNullable<Json>
+          room_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer_key: NonNullable<Json>
+          room_id: string
+        }
+        Update: {
+          answer_key?: NonNullable<Json>
+          room_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quiz_room_secrets_room_id_fkey"
+            columns: ["room_id"]
+            isOneToOne: true
+            referencedRelation: "quiz_rooms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quiz_rooms: {
+        Row: {
+          code: string
+          created_at: string
+          current_index: number
+          host_id: string
+          id: string
+          mode: string
+          question_started_at: string | null
+          questions: NonNullable<Json>
+          reveal_index: number | null
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          current_index?: number
+          host_id: string
+          id?: string
+          mode: string
+          question_started_at?: string | null
+          questions: NonNullable<Json>
+          reveal_index?: number | null
+          status?: string
+          title: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          current_index?: number
+          host_id?: string
+          id?: string
+          mode?: string
+          question_started_at?: string | null
+          questions?: NonNullable<Json>
+          reveal_index?: number | null
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      quizzes: {
+        Row: {
+          created_at: string
+          id: string
+          questions: NonNullable<Json>
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          questions?: NonNullable<Json>
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          questions?: NonNullable<Json>
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       review_logs: {
         Row: {
           card_id: string
@@ -551,7 +737,40 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      quiz_advance: { Args: { p_room: string }; Returns: undefined }
+      quiz_answer: {
+        Args: {
+          p_choice: number
+          p_index: number
+          p_ms?: number
+          p_room: string
+        }
+        Returns: {
+          earned: number
+          is_correct: boolean
+          new_total: number
+        }[]
+      }
+      quiz_create_room: {
+        Args: {
+          p_host_nickname?: string
+          p_mode: string
+          p_questions: Json
+          p_title: string
+        }
+        Returns: {
+          room_code: string
+          room_id: string
+        }[]
+      }
+      quiz_end: { Args: { p_room: string }; Returns: undefined }
+      quiz_is_host: { Args: { p_room: string }; Returns: boolean }
+      quiz_is_member: { Args: { p_room: string }; Returns: boolean }
+      quiz_join: {
+        Args: { p_code: string; p_nickname: string }
+        Returns: string
+      }
+      quiz_now: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       [_ in never]: never

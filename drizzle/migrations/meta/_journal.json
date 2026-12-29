@@ -15,6 +15,13 @@
       "when": 1797701837167,
       "tag": "0001_flashcards_access_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798588244747,
+      "tag": "0002_quiz_rooms",
+      "breakpoints": true
     }
   ]
 }

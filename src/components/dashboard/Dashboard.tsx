@@ -11,6 +11,7 @@ import EditTaskDialog from './EditTaskDialog';
 import MissedTasks from './MissedTasks';
 import CalendarOverview from './CalendarOverview';
 import XPBar from '@/components/xp/XPBar';
+import EisenhowerGuide from '@/components/guide/EisenhowerGuide';
 
 interface DashboardProps {
   onTaskClick: (task: Task) => void;
@@ -102,7 +103,10 @@ const Dashboard: React.FC<DashboardProps> = ({ onTaskClick }) => {
     <div className="space-y-4 sm:space-y-6 animate-fade-in pb-24 px-2 sm:px-0">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 px-1">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-quadrant-schedule">Your Flow</h2>
+          <div className="flex items-center gap-1">
+            <h2 className="text-xl sm:text-2xl font-bold text-quadrant-schedule">Your Flow</h2>
+            <EisenhowerGuide />
+          </div>
           <p className="text-[10px] sm:text-xs text-muted-foreground font-medium tracking-tight">Tasks Dashboard</p>
         </div>
         <div className="flex gap-2 w-full sm:w-auto">
